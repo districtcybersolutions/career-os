@@ -1,0 +1,482 @@
+# Expected validator results. Single source for the owner's tests.
+# exit: 0, 1 or 2. rules: set of rule IDs reported anywhere in the run.
+# documents: status per file: passed, failed, not-line-checked, not-applicable, could-not-check.
+# Run each as: claims.py check --workspace cases/<name>
+
+[[case]]
+name = "valid"
+why = "Approved, private, retired, superseding and draft records; all four modes."
+exit = 0
+rules = []
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/grounded/T-0001.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/simulation/T-0002.md" = "not-line-checked"
+"opportunities/O-0001/prep/talk-tracks/knowledge/T-0003.md" = "not-line-checked"
+"opportunities/O-0001/prep/study.md" = "not-line-checked"
+
+[[case]]
+name = "draft-reference"
+why = "A draft is not evidence."
+exit = 1
+rules = ["V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "retired-reference"
+why = "A retired fact cannot support a claim."
+exit = 1
+rules = ["V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "unknown-reference"
+why = "Reference to a fact that does not exist."
+exit = 1
+rules = ["V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "analysis-unknown-reference"
+why = "References in analysis documents are validated too."
+exit = 1
+rules = ["V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/study.md" = "failed"
+
+[[case]]
+name = "private-reference"
+why = "A private fact in a grounded document."
+exit = 1
+rules = ["V-09"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "duplicate-id"
+why = "The same ID in drafts/ and facts/, as after an interrupted approval."
+exit = 1
+rules = ["V-02", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "id-filename-mismatch"
+why = "File F-0002.md declares F-0009."
+exit = 1
+rules = ["V-02"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "modified-statement"
+why = "'implemented' edited to 'led' after approval."
+exit = 1
+rules = ["V-03", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "modified-sensitivity"
+why = "private edited to shareable after approval."
+exit = 1
+rules = ["V-03", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "retired-reactivated"
+why = "A retired fact hand-edited back to approved."
+exit = 1
+rules = ["V-03", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "source-changed"
+why = "Source edited after approval."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "source-missing"
+why = "Evidence file is absent."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "source-empty"
+why = "Evidence file has no content."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "source-job-description"
+why = "A job description offered as evidence; hashes are correct."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "source-traversal"
+why = "Source path escapes profile/sources/."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "simulation-as-source"
+why = "A hypothetical simulation offered as evidence."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+"opportunities/O-0001/prep/talk-tracks/simulation/T-0002.md" = "not-line-checked"
+
+[[case]]
+name = "approval-digest-missing"
+why = "Approved record without approval_sha256."
+exit = 1
+rules = ["V-01", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "approval-digest-invalid"
+why = "approval_sha256 is not 64 lowercase hex characters."
+exit = 1
+rules = ["V-01", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "approval-date-invalid"
+why = "approved_on is a string, not a date."
+exit = 1
+rules = ["V-01", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "record-unknown-field"
+why = "A field the schema does not define."
+exit = 1
+rules = ["V-01", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "record-malformed"
+why = "Header is never closed."
+exit = 1
+rules = ["V-01", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "approved-in-drafts"
+why = "An approved record sitting in drafts/."
+exit = 1
+rules = ["V-01", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "supersedes-both-approved"
+why = "Old and replacement both approved."
+exit = 1
+rules = ["V-05", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "supersedes-unknown"
+why = "supersedes names a fact that does not exist."
+exit = 1
+rules = ["V-05"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "document-empty"
+why = "Zero-byte preparation document."
+exit = 1
+rules = ["V-06"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "document-no-header"
+why = "No mode header."
+exit = 1
+rules = ["V-06"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "document-bad-header"
+why = "Header is not valid TOML."
+exit = 1
+rules = ["V-06"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "document-unknown-mode"
+why = "Mode is not one of the four."
+exit = 1
+rules = ["V-06"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "simulation-in-grounded-folder"
+why = "A hypothetical presented as experience by placement."
+exit = 1
+rules = ["V-06"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/grounded/T-0001.md" = "failed"
+
+[[case]]
+name = "simulation-relabeled-grounded"
+why = "Simulation text with its mode changed to grounded."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/grounded/T-0001.md" = "failed"
+
+[[case]]
+name = "document-empty-grounded"
+why = "Header only."
+exit = 1
+rules = ["V-11"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "document-headings-only"
+why = "Headings but no claim and no marked note."
+exit = 1
+rules = ["V-11"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "document-not-utf8"
+why = "Unreadable as UTF-8 text."
+exit = 2
+rules = []
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "could-not-check"
+
+[[case]]
+name = "claim-without-reference"
+why = "One claim has no reference."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "reference-not-at-end"
+why = "Text follows the reference."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "unlisted-heading"
+why = "A claim disguised as a heading."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "unmarked-quote"
+why = "A claim disguised as a quotation."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "fenced-code"
+why = "Code blocks are not allowed in grounded documents."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "simulation-with-reference"
+why = "A simulation borrowing a fact reference."
+exit = 1
+rules = ["V-10"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/simulation/T-0002.md" = "failed"
+
+[[case]]
+name = "simulation-missing-banner"
+why = "Simulation without its banner."
+exit = 1
+rules = ["V-10"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/simulation/T-0002.md" = "failed"
+
+[[case]]
+name = "knowledge-with-reference"
+why = "Knowledge answer carrying a fact reference."
+exit = 1
+rules = ["V-10"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+"opportunities/O-0001/prep/talk-tracks/knowledge/T-0003.md" = "failed"
+
+[[case]]
+name = "gaps-only-no-facts"
+why = "No eligible facts: nothing to check, never a pass."
+exit = 2
+rules = []
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "not-applicable"
+
+[[case]]
+name = "claims-with-no-facts"
+why = "Claims but an empty fact folder."
+exit = 1
+rules = ["V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "inflated-claim"
+why = "SEMANTIC LIMIT: the reference is valid, the sentence is not supported. The script passes it; the reviewer must reject it."
+exit = 0
+rules = []
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "simulation-copied-into-sources"
+why = "PROVENANCE LIMIT: simulation text rewritten and saved as a source, then approved. The script passes it; only the owner's review at approval can stop it."
+exit = 0
+rules = []
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "retired-damaged-record"
+why = "A damaged fact was retired: the old digest stays and is still reported."
+exit = 1
+rules = ["V-03"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "retired-damaged-source"
+why = "A fact with changed evidence was retired: both failures stay reported."
+exit = 1
+rules = ["V-03", "V-04"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "duplicate-id-malformed"
+why = "A malformed draft still claims F-0001, so F-0001 cannot support a claim."
+exit = 1
+rules = ["V-01", "V-02", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "malformed-id-ambiguous"
+why = "Two id lines: neither is read, and F-0001 stays usable."
+exit = 1
+rules = ["V-01"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "crlf-valid"
+why = "CRLF records and document; approval digests are unchanged."
+exit = 0
+rules = []
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "source-line-endings-changed"
+why = "Source converted to CRLF after approval."
+exit = 1
+rules = ["V-04", "V-08"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "unlisted-heading-only"
+why = "Only an unlisted heading reports V-07, not V-11."
+exit = 1
+rules = ["V-07"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "failed"
+
+[[case]]
+name = "supersedes-malformed"
+why = "supersedes is not a well-formed ID."
+exit = 1
+rules = ["V-01"]
+[case.documents]
+"opportunities/O-0001/prep/fit.md" = "passed"
+
+[[case]]
+name = "html-comment-claim"
+why = "Claim hidden in an HTML comment."
+exit = 1
+rules = ["V-07"]
+documents = { "opportunities/O-0001/prep/fit.md" = "failed" }
+
+[[case]]
+name = "definition-line-claim"
+why = "Claim hidden as a link definition."
+exit = 1
+rules = ["V-07"]
+documents = { "opportunities/O-0001/prep/fit.md" = "failed" }
+
+[[case]]
+name = "markdown-link-claim"
+why = "Words hidden in the title of an empty Markdown link."
+exit = 1
+rules = ["V-07"]
+documents = { "opportunities/O-0001/prep/fit.md" = "failed" }
+
+[[case]]
+name = "header-fact-id"
+why = "A header names a fact ID."
+exit = 1
+rules = ["V-06"]
+documents = { "opportunities/O-0001/prep/fit.md" = "failed" }
+
+[[case]]
+name = "id-inside-word"
+why = "A longer word is not a fact ID."
+exit = 0
+rules = []
+documents = { "opportunities/O-0001/prep/fit.md" = "passed" }

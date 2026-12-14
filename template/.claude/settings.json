@@ -1,0 +1,17 @@
+{
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "deny": [
+      "Edit(/facts/**)",
+      "Edit(/profile/**)",
+      "Edit(/recovery/**)",
+      "Edit(/.career-os/**)",
+      "Edit(/.claude/**)",
+      "Edit(/.agents/**)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "WebSearch",
+      "WebFetch"
+    ]
+  }
+}
